@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chandana SN | Creative Web Developer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #8b1d95 0%, #af1e5a 100%);
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --accent: #00d2ff;
+            --text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 10%;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; }
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 2rem; }
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--text); 
+            font-weight: 400; 
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+            margin-bottom: 1.5rem;
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1rem; line-height: 1.2; }
+        .hero p { font-size: 1.1rem; max-width: 700px; opacity: 0.9; font-weight: 300; }
+
+        /* --- SECTION GENERIC STYLES --- */
+        section { padding: 100px 10%; }
+        h2 { 
+            text-align: center; 
+            font-size: 2.5rem; 
+            margin-bottom: 3rem; 
+            position: relative;
+        }
+        h2::after {
+            content: ''; width: 60px; height: 4px; background: var(--accent);
+            position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%);
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: 0.4s ease;
+        }
+        .glass-card:hover { 
+            transform: translateY(-10px); 
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-content { font-size: 1.1rem; line-height: 1.8; }
+
+        /* --- SKILLS SECTION --- */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1.5rem;
+        }
+        .skill-card {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+        .skill-card i { font-size: 3rem; margin-bottom: 1rem; color: var(--accent); }
+        .skill-card p { font-weight: 600; }
+
+        /* --- PROJECTS SECTION --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        .project-card h3 { margin-bottom: 1rem; color: var(--accent); }
+        .project-card p { font-size: 0.95rem; margin-bottom: 1.5rem; opacity: 0.8; }
+        .project-links { display: flex; gap: 1rem; }
+        .btn-link {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.85rem;
+            border: 1px solid var(--accent);
+            padding: 8px 16px;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+        .btn-link:hover { background: var(--accent); color: #000; }
+
+        /* --- ACHIEVEMENTS --- */
+        .achieve-item { margin-bottom: 1.2rem; display: flex; align-items: center; gap: 15px; }
+        .achieve-item i { color: #ffd700; }
+
+        /* --- CONTACT --- */
+        .contact-container { text-align: center; }
+        .social-icons { display: flex; justify-content: center; gap: 2rem; margin-top: 2rem; }
+        .social-icons a { 
+            color: var(--text); 
+            font-size: 2.5rem; 
+            transition: 0.3s; 
+        }
+        .social-icons a:hover { color: var(--accent); transform: scale(1.2); }
+
+        footer { text-align: center; padding: 3rem; opacity: 0.6; font-size: 0.85rem; }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            nav { padding: 1rem 5%; }
+            .nav-links { display: none; } /* Mobile menu can be added with JS */
+            section { padding: 70px 5%; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">CHANDANA.SN</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="home">
+        
+        <h1>Hi, I’m Chandana SN – Creative Web Developer & Problem Solver</h1>
+        <p>Expertise in crafting beautiful, functional, and modern digital experiences. I turn complex problems into elegant web solutions using HTML, CSS, and JavaScript.</p>
+    </header>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="glass-card about-content">
+            <p>I am a highly motivated aspiring Web Developer with a focus on Frontend Engineering. My journey began with a fascination for design and logic, leading me to pursue a degree in Computer Science. I specialize in building user-centric interfaces that are not only visually appealing but also optimized for performance.</p>
+            <br>
+            <p>I believe in continuous learning and staying updated with the latest trends in modern web technologies. My goal is to bridge the gap between imagination and reality through code.</p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Technical Skills</h2>
+        <div class="skills-container">
+            <div class="glass-card skill-card">
+                <i class="fab fa-html5"></i>
+                <p>HTML5</p>
+            </div>
+            <div class="glass-card skill-card">
+                <i class="fab fa-css3-alt"></i>
+                <p>CSS3</p>
+            </div>
+            <div class="glass-card skill-card">
+                <i class="fab fa-js"></i>
+                <p>JavaScript</p>
+            </div>
+            <div class="glass-card skill-card">
+                <i class="fab fa-react"></i>
+                <p>React JS</p>
+            </div>
+            <div class="glass-card skill-card">
+                <i class="fab fa-git-alt"></i>
+                <p>Git & GitHub</p>
+            </div>
+            <div class="glass-card skill-card">
+                <i class="fas fa-mobile-alt"></i>
+                <p>Responsive Design</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>My Portfolio</h2>
+        <div class="projects-grid">
+            <div class="glass-card project-card">
+                <h3>Personal Portfolio</h3>
+                <p>A modern, responsive portfolio website with glassmorphism UI and smooth scrolling animations.</p>
+                <div class="project-links">
+                    <a href="#" class="btn-link"><i class="fab fa-github"></i> Code</a>
+                    <a href="#" class="btn-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                </div>
+            </div>
+            <div class="glass-card project-card">
+                <h3>Task Manager App</h3>
+                <p>A functional To-Do application featuring local storage and drag-and-drop task management.</p>
+                <div class="project-links">
+                    <a href="#" class="btn-link"><i class="fab fa-github"></i> Code</a>
+                    <a href="#" class="btn-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements">
+        <h2>Achievements</h2>
+        <div class="glass-card">
+            <div class="achieve-item">
+                <i class="fas fa-medal fa-lg"></i>
+                <p>Certified Modern JavaScript Developer - Meta (Coursera)</p>
+            </div>
+            <div class="achieve-item">
+                <i class="fas fa-briefcase fa-lg"></i>
+                <p>Completed 1-month Web Development Internship at Prodigy.</p>
+            </div>
+            <div class="achieve-item">
+                <i class="fas fa-trophy fa-lg"></i>
+                <p>Participated in web development hacktons .</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="glass-card contact-container">
+            <h2>Let's Connect</h2>
+            <p>Currently looking for new opportunities. My inbox is always open!</p>
+            <div class="social-icons">
+                <a href="mailto:chandanasn@example.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.linkedin.com/feed/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/Chandana1055" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Chandana SN. All Rights Reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+
+</body>
+</html>
